@@ -64,6 +64,19 @@
         </span>
       </div>
     </div>
+
+    <!--Pedal trace section for displaying the history of pedal inputs over the last 10 seconds-->
+    <section class="pedal-trace">
+      <div class="trace-heading">
+        <h2>Pedal Trace</h2>
+        <div class="trace-legend">
+          <span class="trace-key throttle">Throttle</span>
+          <span class="trace-key brake">Brake</span>
+          <span class="trace-key clutch">Clutch</span>
+        </div>
+      </div>
+      <canvas id="pedalChart" role="img" aria-label="Pedal input history over the last 10 seconds"></canvas>
+    </section>
   </main>
 
 
@@ -89,6 +102,94 @@
       car_model: document.getElementById("car_model"),
       track_name: document.getElementById("track_name"),
     };
+
+    // Initialize the pedal chart and history for displaying the pedal input history over the last 10 seconds
+    const pedalChart = document.getElementById("pedalChart");
+    const pedalHistory = [];
+    const chartDuration = 10000;
+    let chartFrame;
+
+    function drawPedalChart() {
+      const width = pedalChart.clientWidth;
+      const height = pedalChart.clientHeight;
+      if (!width || !height) return;
+
+      const scale = window.devicePixelRatio || 1;
+      pedalChart.width = width * scale;
+      pedalChart.height = height * scale;
+
+      const context = pedalChart.getContext("2d");
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.clearRect(0, 0, width, height);
+
+      const left = 38;
+      const right = width - 8;
+      const top = 10;
+      const bottom = height - 22;
+      const plotWidth = right - left;
+      const plotHeight = bottom - top;
+
+      context.font = "11px Tektur, sans-serif";
+      context.textBaseline = "middle";
+      context.strokeStyle = "rgba(244, 241, 234, 0.12)";
+      context.fillStyle = "#9ca3af";
+
+      for (let percent = 0; percent <= 100; percent += 25) {
+        const y = bottom - (percent / 100) * plotHeight;
+        context.beginPath();
+        context.moveTo(left, y);
+        context.lineTo(right, y);
+        context.stroke();
+        context.textAlign = "right";
+        context.fillText(`${percent}%`, left - 6, y);
+      }
+
+      const timeLabels = ["-10s", "-7.5s", "-5s", "-2.5s", "now"];
+      timeLabels.forEach((label, index) => {
+        const x = left + (index / (timeLabels.length - 1)) * plotWidth;
+        context.beginPath();
+        context.moveTo(x, top);
+        context.lineTo(x, bottom);
+        context.stroke();
+        context.textAlign = index === 0 ? "left" : index === timeLabels.length - 1 ? "right" : "center";
+        context.fillText(label, x, height - 9);
+      });
+
+      const now = performance.now();
+      const pedals = [
+        { key: "throttle", color: "#22c55e" },
+        { key: "brake", color: "#cc0000" },
+        { key: "clutch", color: "#38bdf8" }
+      ];
+
+      pedals.forEach((pedal) => {
+        context.beginPath();
+        context.strokeStyle = pedal.color;
+        context.lineWidth = 2;
+        context.lineJoin = "round";
+        context.lineCap = "round";
+
+        pedalHistory.forEach((sample, index) => {
+          const x = left + ((sample.time - (now - chartDuration)) / chartDuration) * plotWidth;
+          const y = bottom - (sample[pedal.key] / 100) * plotHeight;
+          if (index === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        });
+
+        context.stroke();
+      });
+    }
+
+    function updatePedalChart() {
+      if (chartFrame) return;
+      chartFrame = requestAnimationFrame(() => {
+        chartFrame = null;
+        drawPedalChart();
+      });
+    }
+
+    window.addEventListener("resize", updatePedalChart);
+    updatePedalChart();
 
 // Handles the formatting for the lap time to display it in a readable format instead of milliseconds
 function formatLapTime(ms) {
@@ -119,6 +220,18 @@ function formatLapTime(ms) {
         const brakePct = Math.max(0, Math.min(100, data.brake * 100));
         const clutchPct = Math.max(0, Math.min(100, (1 - data.clutch) * 100));
 
+        // Updates the pedal history with the latest sample and removes any samples that are older than 10 seconds to keep the chart updated with the most recent data
+        const sampleTime = performance.now();
+        pedalHistory.push({
+          time: sampleTime,
+          throttle: throttlePct,
+          brake: brakePct,
+          clutch: clutchPct
+        });
+        while (pedalHistory.length && pedalHistory[0].time < sampleTime - chartDuration) {
+          pedalHistory.shift();
+        }
+        updatePedalChart();
 
         // Updates the UI with the telemetry data received from the websocket
         fields.speed.textContent = `${data.speed.toFixed(1)} km/h`;

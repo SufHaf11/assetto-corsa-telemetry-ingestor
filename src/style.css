@@ -240,6 +240,68 @@ h1 {
   background: #38bdf8;
 }
 
+/*Pedal traces*/
+.pedal-trace {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #171a21;
+  border-left: 3px solid #64748b;
+  border-radius: 4px;
+}
+
+.trace-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.trace-heading h2 {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trace-legend {
+  display: flex;
+  gap: 10px;
+}
+
+.trace-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  color: #9ca3af;
+}
+
+.trace-key::before {
+  width: 7px;
+  height: 7px;
+  content: "";
+  border-radius: 50%;
+}
+
+.trace-key.throttle::before {
+  background: #22c55e;
+}
+
+.trace-key.brake::before {
+  background: #cc0000;
+}
+
+.trace-key.clutch::before {
+  background: #38bdf8;
+}
+
+#pedalChart {
+  display: block;
+  width: 100%;
+  height: 210px;
+}
+
 @media (max-width: 520px) {
   .session-strip {
     grid-template-columns: 1fr;
@@ -253,6 +315,11 @@ h1 {
     padding: 4px 10px;
     border-right: none;
     border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+  }
+
+  .trace-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 
