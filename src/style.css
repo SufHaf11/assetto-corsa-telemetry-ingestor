@@ -206,6 +206,28 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.fastest-time {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  background: rgba(23, 26, 33, 0.92);
+  border-left: 2px solid #64748b;
+  border-radius: 3px;
+  color: #9ca3af;
+  font-size: 0.72rem;
+}
+
+.fastest-time strong {
+  color: #f4f1ea;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Pedal bars */
 .pedal-right {
   display: flex;
@@ -323,7 +345,13 @@ h1 {
   }
 }
 
-
+@media (max-width: 520px) {
+  .fastest-time {
+    position: static;
+    width: fit-content;
+    margin: 12px 0 0 auto;
+  }
+}
 
 /* Meta and position bars for the driver, car, track, x, y, z */
 
