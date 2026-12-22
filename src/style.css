@@ -206,25 +206,40 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.fastest-time {
+.leaderboard {
   position: fixed;
   top: 24px;
   right: 24px;
   z-index: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 7px 10px;
-  background: rgba(23, 26, 33, 0.92);
-  border-left: 2px solid #64748b;
-  border-radius: 3px;
-  color: #9ca3af;
-  font-size: 0.72rem;
+  width: 220px;
+  padding: 12px;
+  background: #171a21;
+  border-left: 3px solid #cc0000;
+  border-radius: 4px;
 }
 
-.fastest-time strong {
+.leaderboard h2 {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.leaderboard ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #0f1115;
+  border-radius: 3px;
   color: #f4f1ea;
-  font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -342,14 +357,6 @@ h1 {
   .trace-heading {
     align-items: flex-start;
     flex-direction: column;
-  }
-}
-
-@media (max-width: 520px) {
-  .fastest-time {
-    position: static;
-    width: fit-content;
-    margin: 12px 0 0 auto;
   }
 }
 

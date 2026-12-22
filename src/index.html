@@ -77,9 +77,13 @@
       <canvas id="pedalChart" role="img" aria-label="Pedal input history over the last 10 seconds"></canvas>
     </section>
 
-    <aside class="fastest-time" aria-label="Fastest time">
-      <span>LEADERBOARD</span>
-      <strong id="fastest-time">--:--.---</strong>
+    <aside class="leaderboard" aria-labelledby="leaderboard-title">
+      <h2 id="leaderboard-title">Leaderboard</h2>
+      <ol>
+        <li><span>1.</span><span>--</span></li>
+        <li><span>2.</span><span>--</span></li>
+        <li><span>3.</span><span>--</span></li>
+      </ol>
     </aside>
   </main>
 
@@ -105,7 +109,6 @@
       driver_name: document.getElementById("driver_name"),
       car_model: document.getElementById("car_model"),
       track_name: document.getElementById("track_name"),
-      fastestTime: document.getElementById("fastest-time"),
     };
 
     // Initialize the pedal chart and history for displaying the pedal input history over the last 10 seconds
@@ -254,7 +257,6 @@ function formatLapTime(ms) {
         fields.driver_name.textContent = data.driver_name;
         fields.car_model.textContent = data.car_model;
         fields.track_name.textContent = data.track_name;
-        fields.fastestTime.textContent = formatLapTime(data.bestLap);
 
         // Updates the pedal bars with the calculated percentages for throttle, brake, and clutch
         fields.throttle.textContent = `${throttlePct.toFixed(0)}%`;
