@@ -49,6 +49,20 @@ h1 {
   margin-bottom: 12px;
 }
 
+.page-nav {
+  margin-bottom: 16px;
+}
+
+.page-link {
+  color: #f4f1ea;
+  text-decoration: none;
+  border-bottom: 1px solid #cc0000;
+}
+
+.page-link:hover {
+  color: #cc0000;
+}
+
 
 
 /* Session context strip */
@@ -207,11 +221,7 @@ h1 {
 }
 
 .leaderboard {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 1;
-  width: 220px;
+  margin-top: 16px;
   padding: 12px;
   background: #171a21;
   border-left: 3px solid #cc0000;
