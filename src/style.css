@@ -63,6 +63,36 @@ h1 {
   color: #cc0000;
 }
 
+.dash-top .page-nav {
+  margin: 0;
+  padding-top: 3px;
+}
+
+.dash-top .page-link {
+  display: inline-block;
+  padding: 5px 9px;
+  color: #f4f1ea;
+  background: rgba(204, 0, 0, 0.16);
+  border: 1px solid rgba(204, 0, 0, 0.65);
+  border-bottom: 2px solid #cc0000;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dash-top .page-link:hover {
+  color: #fff;
+  background: #cc0000;
+}
+
+.dash-top .page-link:focus-visible {
+  outline: 2px solid #f4f1ea;
+  outline-offset: 3px;
+}
+
 
 
 /* Session context strip */
