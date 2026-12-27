@@ -81,6 +81,24 @@ h1 {
   font: inherit;
 }
 
+.car-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.car-filter input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  background: #171a21;
+  border: 1px solid rgba(244, 241, 234, 0.2);
+  border-radius: 3px;
+  color: #f4f1ea;
+  font: inherit;
+}
+
 .dash-top .page-nav {
   margin: 0;
   padding-top: 3px;
