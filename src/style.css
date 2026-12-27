@@ -88,6 +88,12 @@ h1 {
   margin-bottom: 16px;
 }
 
+.track-filter label,
+.car-filter label {
+  flex: 0 0 48px;
+  text-align: right;
+}
+
 .car-filter input {
   flex: 1;
   min-width: 0;
