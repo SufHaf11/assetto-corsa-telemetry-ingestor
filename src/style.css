@@ -70,7 +70,7 @@ h1 {
   margin-bottom: 16px;
 }
 
-.track-filter input {
+.track-filter select {
   flex: 1;
   min-width: 0;
   padding: 6px 8px;
@@ -79,6 +79,7 @@ h1 {
   border-radius: 3px;
   color: #f4f1ea;
   font: inherit;
+  color-scheme: dark;
 }
 
 .car-filter {
