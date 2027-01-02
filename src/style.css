@@ -82,6 +82,16 @@ h1 {
   color-scheme: dark;
 }
 
+.track-filter select:invalid {
+  color: rgba(244, 241, 234, 0.55);
+  font-style: italic;
+}
+
+.track-filter select option:not(:disabled) {
+  color: #f4f1ea;
+  font-style: normal;
+}
+
 .car-filter {
   display: flex;
   align-items: center;
